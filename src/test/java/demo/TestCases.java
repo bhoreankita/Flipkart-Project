@@ -1,21 +1,15 @@
 package demo;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -42,15 +36,15 @@ public class TestCases {
         Thread.sleep(2000);   
 
         //Popularity 
-      //  Wrappers.sortTab(driver, "Popularity");
-        Wrappers.clickOnElement(driver, By.xpath("//div[contains(text(), 'Popularity')]"));
+        WebElement popularity= driver.findElement(By.xpath(("//div[contains(text(),'Popularity')]")));
+        popularity.click();
         Thread.sleep(2000);
 
         //Get list of ratings
         List<WebElement> rating= driver.findElements(By.xpath("//span[contains(@id,'productRating')]"));
         Wrappers.ratingList(driver, rating);
 
-        System.out.println("Test case 1 ended");
+        System.out.println("Test case 1 ended"); //
         
     }
 
@@ -77,8 +71,6 @@ public class TestCases {
     {
         //Navigate to Flipkart site
         driver.get("https://www.flipkart.com/");
-
-        
         System.out.println("Test case 3 started");
         Wrappers.searchBar(driver, By.xpath("//input[@class='Pke_EE']") ,"Coffee Mug"); //Search Coffee mug
         Wrappers.searchButton(driver); // Search
@@ -88,10 +80,9 @@ public class TestCases {
         WebElement star= driver.findElement(By.xpath("//div[@class='_6i1qKy' and contains(text(),'4')]"));
         star.click();
         Thread.sleep(3000);
-
         Wrappers.imageUrlAndTitleOfCoffeeMug(driver);
         Thread.sleep(4000);
-         System.out.println("Test case 3 ended");
+        System.out.println("Test case 3 ended");
         
     }
     @BeforeTest

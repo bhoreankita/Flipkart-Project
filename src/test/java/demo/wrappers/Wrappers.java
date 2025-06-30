@@ -12,10 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -124,7 +121,7 @@ public class Wrappers
         {
          
         Set<Integer> userReviewSet = new HashSet<>(); //will store unique number of user rating 
-       // System.out.println(userReviewSet);
+        System.out.println(userReviewSet);
         List<WebElement> coffeeMugList = driver.findElements(By.xpath("//div[@class='slAVV4']//span[@class='Wphh3N']")); //40 coffee mugs by using review
         
         
@@ -162,7 +159,6 @@ public class Wrappers
     
             }
          }
-          
           //Print title and image url of coffee mug
           for(Map.Entry<String,String> productDetails : productMap.entrySet())
           {
@@ -173,55 +169,8 @@ public class Wrappers
         {
             System.out.println("Exception :" +e.getMessage());
         }
-
-// try{
-//      // Get all product titles and image URLs
-//         List<WebElement> titles = driver.findElements(By.xpath("//a[contains(@class, 'wjcEIp')]"));
-//         List<WebElement> images = driver.findElements(By.xpath("//img[contains(@class, 'DByuf4')]"));
-
-//         List<String> result = new ArrayList<>();
-//         int size = Math.min(titles.size(), images.size());
-        
-
-//         for (int i = 0; i <=4; i++) {
-//             String title = titles.get(i).getText();
-//             String imageUrl = images.get(i).getAttribute("src");
-//             result.add(title + "\n - " + imageUrl+ '\n');
-//         }
-
-//         System.out.println("Top 5 Coffee Mugs with 4 stars and above:");
-//         for (String item : result) {
-//             System.out.println(item +'\n');
-//         }
-//         System.out.println("Found " + titles.size() + " titles and " + images.size() + " images.");
-
-// }catch(Exception e)
-
-//     {
-//         System.out.println("Exception :" +e.getMessage());
-//     }
- }
+     }
    
-
-
-
-
- public static void clickOnElement(WebDriver driver, By locator)
-    {
-        try{
-
-            JavascriptExecutor js= (JavascriptExecutor) driver;
-            js.executeScript("arguments[0].click();", locator);  //use js instead of normal click as it can scroll at element and click on it
-        }
-        catch(Exception e)
-        {
-            System.out.println("Exception :" +e.getMessage());
-        }
-    }
-
-
-
-
 }
 
 
