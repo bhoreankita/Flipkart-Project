@@ -20,71 +20,86 @@ import demo.wrappers.Wrappers;
 public class TestCases {
     static ChromeDriver driver;
 
-    @Test
+    //Test case 1 demonstrate if email field is blank
+    @Test(enabled= false)
     public void testCase01() throws InterruptedException
     {
-       //Navigate to Flipkart site
-        driver.get("https://www.flipkart.com/");
-
         System.out.println("Test case 1 started");
-        
-        Wrappers.searchBar(driver, By.xpath("//input[contains(@class, 'Pke_EE')]"), "Washing Machine"); 
-        Thread.sleep(2000); 
-
-        //Click on searchbutton
-        Wrappers.searchButton(driver);
-        Thread.sleep(2000);   
-
-        //Popularity 
-        WebElement popularity= driver.findElement(By.xpath(("//div[contains(text(),'Popularity')]")));
-        popularity.click();
+        driver.get("https://ernx-consumer.vercel.app/login");
+        WebElement email = driver.findElement(By.xpath("//input[@name='email']")); 
+        email.clear();
+        email.sendKeys("");
+        WebElement nextButton = driver.findElement(By.xpath("//button[@type='submit']"));
+        nextButton.click();
         Thread.sleep(2000);
-
-        //Get list of ratings
-        List<WebElement> rating= driver.findElements(By.xpath("//span[contains(@id,'productRating')]"));
-        Wrappers.ratingList(driver, rating);
-
-        System.out.println("Test case 1 ended"); //
-        
+        System.out.println("Test case 1 ended"); 
     }
 
-
-    @Test
-    public static void testCase02() throws InterruptedException
+    //Test case 2 demonstrate if email field have invalid email
+    @Test(enabled= false)
+    public void testCase02() throws InterruptedException
     {
-
-        //Navigate to Flipkart site
-        driver.get("https://www.flipkart.com/");
-
-        //Search Washing Machine
-        System.out.println("Test case 2 started");
-        Wrappers.searchBar(driver, By.xpath("//input[@class='Pke_EE']") ,"iPhone"); 
-        Wrappers.searchButton(driver);
-        Thread.sleep(3000); 
-        Wrappers.sortByPercentage(driver);
-        System.out.println("Test case 2 ended");
-        
+        System.out.println("Test case 1 started");
+        driver.get("https://ernx-consumer.vercel.app/login");
+        WebElement email = driver.findElement(By.xpath("//input[@name='email']")); 
+        email.clear();
+        email.sendKeys("bhoreankita");
+        WebElement nextButton = driver.findElement(By.xpath("//button[@type='submit']"));
+        nextButton.click();
+        Thread.sleep(2000);
+        System.out.println("Test case 1 ended"); 
     }
 
-    @Test
-    public static void testCase03() throws InterruptedException
+    //Test case 3 demonstrate if email is entered
+    @Test(enabled = true)
+    public void testCase03() throws InterruptedException
     {
-        //Navigate to Flipkart site
-        driver.get("https://www.flipkart.com/");
+       //Navigate to ERNX site
+        driver.get("https://ernx-consumer.vercel.app/login");
+
         System.out.println("Test case 3 started");
-        Wrappers.searchBar(driver, By.xpath("//input[@class='Pke_EE']") ,"Coffee Mug"); //Search Coffee mug
-        Wrappers.searchButton(driver); // Search
-        Thread.sleep(10000); 
-
-        //Click on 4 and above
-        WebElement star= driver.findElement(By.xpath("//div[@class='_6i1qKy' and contains(text(),'4')]"));
-        star.click();
-        Thread.sleep(3000);
-        Wrappers.imageUrlAndTitleOfCoffeeMug(driver);
-        Thread.sleep(4000);
-        System.out.println("Test case 3 ended");
+        
+        Thread.sleep(2000);
+        WebElement email = driver.findElement(By.xpath("//input[@name='email']")); 
+        email.clear();
+        email.sendKeys("vrh52k+2u9hi866k76f8@sharklasers.com"); //use temp email to get otp
+        WebElement nextButton = driver.findElement(By.xpath("//button[@type='submit']"));
+        nextButton.click();
+        Thread.sleep(2000);
+        driver.get("https://ernx-consumer.vercel.app/login/otp");
+        Thread.sleep(20000);
+        WebElement SignInButton = driver.findElement(By.xpath("//button[contains(text(),'Sign In ')]"));
+        SignInButton.click();
+        Thread.sleep(5000);
+        System.out.println("Test case 3 ended"); 
         
     }
+
+    @Test(enabled = true)
+    public void testCase04() throws InterruptedException
+    {
+       //Navigate to ERNX site
+        driver.get("https://ernx-consumer.vercel.app/login");
+
+        driver.get("https://ernx-consumer.vercel.app/addchild/basics?reset=true");
+
+
+        System.out.println("Test case 4 started");
+        Thread.sleep(2000);
+        WebElement nickName = driver.findElement(By.xpath("//input[contains(@class, 'border')]")); 
+        nickName.clear();
+        nickName.sendKeys("Anki"); 
+        WebElement gender = driver.findElement(By.xpath("//div[contains(@class,'p-3 gap-2 justify-center flex flex-col')][1]"));
+        gender.click();
+        WebElement nextButtonClick = driver.findElement(By.xpath("//button[contains(text(), \"Next\")]"));
+        nextButtonClick.click();
+        Thread.sleep(5000);
+        System.out.println("Test case 4 ended"); 
+        
+    }
+
+
+    
     @BeforeTest
     public void startBrowser()
     {
